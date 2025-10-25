@@ -1,22 +1,24 @@
 <template>
-  <div class="p-5">
-    <h1 class="text-2xl font-bold mb-4">Dashboard Académico</h1>
-
-    <RouterLink to="/" class="text-blue-500 hover:underline mb-2 inline-block">
-      ← Volver al inicio
-    </RouterLink>
+  <div>
+    <div class="flex items-center justify-between mb-4">
+      <h1 class="text-2xl font-bold">Dashboard Académico</h1>
+      <RouterLink to="/" class="text-blue-600 hover:underline">← Volver al inicio</RouterLink>
+    </div>
 
     <h2 class="text-xl font-semibold mt-4 mb-2">Cursos Disponibles</h2>
-    <ul class="space-y-2">
-      <li v-for="course in courses" :key="course.id_course" class="p-2 border rounded shadow-sm">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div v-for="course in courses" :key="course.id_course" class="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+        <h3 class="font-semibold mb-1">{{ course.name }}</h3>
+        <p class="text-sm text-gray-600">Profesor: {{ course.teacherName || 'No asignado' }}</p>
         <RouterLink
           :to="{ name: '/carrera/course-detail', query: { id: String(course.id_course) } }"
-          class="text-blue-600 hover:underline"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-blue-600 text-white hover:bg-blue-700 transition mt-3"
         >
-           {{ course.name }} - Profesor: {{ course.teacherName || 'No asignado' }}
-         </RouterLink>
-      </li>
-    </ul>
+          Ver detalle
+        </RouterLink>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -30,7 +32,6 @@ interface Course {
   teacherName?: string
 }
 
-// Tipos para la relación embebida de teacher sin usar `any`
 type TeacherRel = { first_name: string; last_name: string } | { first_name: string; last_name: string }[] | null | undefined
 
 const courses = ref<Course[]>([])
@@ -49,7 +50,6 @@ onMounted(async () => {
   if (error) {
     console.error('❌ Error al cargar cursos:', error)
   } else if (data) {
-    // Tipar explícitamente el resultado para evitar `any`
     type CourseWithTeacher = {
       id_course: number
       name: string

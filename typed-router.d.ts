@@ -51,6 +51,27 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/enrollment-index': RouteRecordInfo<
+      '/enrollment-index',
+      '/enrollment-index',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/index-page': RouteRecordInfo<
+      '/index-page',
+      '/index-page',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/student-index': RouteRecordInfo<
+      '/student-index',
+      '/student-index',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/teacher-index': RouteRecordInfo<
       '/teacher-index',
       '/teacher-index',
@@ -92,6 +113,24 @@ declare module 'vue-router/auto-routes' {
     'src/pages/carrera/teacher-index.vue': {
       routes:
         | '/carrera/teacher-index'
+      views:
+        | never
+    }
+    'src/pages/enrollment-index.vue': {
+      routes:
+        | '/enrollment-index'
+      views:
+        | never
+    }
+    'src/pages/index-page.vue': {
+      routes:
+        | '/index-page'
+      views:
+        | never
+    }
+    'src/pages/student-index.vue': {
+      routes:
+        | '/student-index'
       views:
         | never
     }
